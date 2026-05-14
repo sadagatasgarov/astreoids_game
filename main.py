@@ -32,8 +32,7 @@ def main():
     asteroid_field = AsteroidField()
     
     dt = 0
-    player = Player(640, 360)
-    updatable.update(dt)
+  
 
     while True:
         # log state (no arguments)
@@ -52,11 +51,11 @@ def main():
         updatable.update(dt)   # 👈 movement logic
         
         for asteroid in asteroids:
-            if asteroid.collides_with(player):
-                log_event("player_hit")
-                print("Game over!")
-                sys.exit()
-        
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
         
         for obj in drawable:
             obj.draw(screen)
@@ -66,10 +65,7 @@ def main():
         # limit FPS to 60 and calculate delta time
         dt = clock.tick(60) / 1000
 
-        # temporary debug (REMOVE after testing)
-        print(dt)
         
-        player.draw(screen)
     
     
 
