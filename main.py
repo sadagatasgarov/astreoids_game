@@ -11,16 +11,23 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     
     pygame.init()
- 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     clock = pygame.time.Clock()
+    
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    
+    Player.containers = (updatable, drawable)
+    
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
-
+    player = Player(640, 360)
+    updatable.update(dt)
 
     while True:
         # log state (no arguments)
         log_state()
+        
 
         # event processing
         for event in pygame.event.get():
@@ -31,9 +38,9 @@ def main():
         # draw
         screen.fill("black")
 
-        player.update(dt)   # 👈 movement logic
-        player.draw(screen) # 👈 render
-
+        updatable.update(dt)   # 👈 movement logic
+        for obj in drawable:
+            obj.draw(screen)
         # refresh screen
         pygame.display.flip()
 
@@ -44,7 +51,8 @@ def main():
         print(dt)
         
         player.draw(screen)
-        
+    
+    
 
 if __name__ == "__main__":
     main()
